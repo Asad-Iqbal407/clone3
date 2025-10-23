@@ -18,6 +18,20 @@ $subsStmt = $pdo->prepare("SELECT name FROM categories WHERE parent_id = ? ORDER
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <script>window.BASE_URL = "<?=e($BASE_URL)?>";</script>
+  <script>
+    // Load cart count on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      fetch('get_cart_count.php')
+        .then(response => response.json())
+        .then(data => {
+          const cartBadge = document.getElementById('cartCount');
+          if (cartBadge) {
+            cartBadge.textContent = data.cart_count;
+          }
+        })
+        .catch(error => console.error('Error loading cart count:', error));
+    });
+  </script>
 </head>
 <body>
 <!-- Header (fragment) -->
@@ -37,7 +51,7 @@ $subsStmt = $pdo->prepare("SELECT name FROM categories WHERE parent_id = ? ORDER
     </div>
 
     <div class="nav-right">
-      <a class="link-store" href="stores.html" data-nav="stores">
+      <a class="link-store" href="<?=$BASE_URL?>stores.php" data-nav="stores">
         <span class="store-icon"></span> Stores
       </a>
 
@@ -49,7 +63,7 @@ $subsStmt = $pdo->prepare("SELECT name FROM categories WHERE parent_id = ? ORDER
         <a class="link-account" href="<?=$BASE_URL?>register.php" data-nav="account">Register</a>
       <?php endif; ?>
 
-      <a class="cart" href="cart.html" aria-label="Cart">
+      <a class="cart" href="<?=$BASE_URL?>cart.php" aria-label="Cart">
         <span class="cart-bag"></span>
         <span class="cart-badge" id="cartCount">0</span>
       </a>
@@ -67,10 +81,10 @@ $subsStmt = $pdo->prepare("SELECT name FROM categories WHERE parent_id = ? ORDER
       </div>
       <h3>Smartphones/Cell Phones</h3>
       <ul class="links">
-        <li><a href="products.html?cat=Smartphones">› Smartphones</a></li>
-        <li><a href="products.html?cat=Cell%20Phones">› Cell Phones</a></li>
-        <li><a href="products.html?cat=Refurbished">› Refurbished</a></li>
-        <li><a href="products.html?cat=Landline">› Landline</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Smartphones">› Smartphones</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Cell%20Phones">› Cell Phones</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Refurbished">› Refurbished</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Landline">› Landline</a></li>
       </ul>
     </article>
 
@@ -81,12 +95,12 @@ $subsStmt = $pdo->prepare("SELECT name FROM categories WHERE parent_id = ? ORDER
       </div>
       <h3>Sound & Audio</h3>
       <ul class="links">
-        <li><a href="products.html?cat=Earbuds">› Earbuds</a></li>
-        <li><a href="products.html?cat=Microphones">› Microphones</a></li>
-        <li><a href="products.html?cat=Neckband">› Neckband</a></li>
-        <li><a href="products.html?cat=Speakers">› Speakers</a></li>
-        <li><a href="products.html?cat=Earphones">› Earphones</a></li>
-        <li><a href="products.html?cat=Audio%20Cables">› Audio Cables</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Earbuds">› Earbuds</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Microphones">› Microphones</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Neckband">› Neckband</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Speakers">› Speakers</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Earphones">› Earphones</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Audio%20Cables">› Audio Cables</a></li>
       </ul>
     </article>
 
@@ -97,12 +111,12 @@ $subsStmt = $pdo->prepare("SELECT name FROM categories WHERE parent_id = ? ORDER
       </div>
       <h3>Gadgets</h3>
       <ul class="links">
-        <li><a href="products.html?cat=Accessories">› Accessories</a></li>
-        <li><a href="products.html?cat=Digital%20Pen">› Digital Pen</a></li>
-        <li><a href="products.html?cat=Smartwatches">› Smartwatches</a></li>
-        <li><a href="products.html?cat=Toys">› Toys</a></li>
-        <li><a href="products.html?cat=Surveillance%20Camera">› Surveillance Camera</a></li>
-        <li><a href="products.html?cat=Cigarette%20Lighter">› Cigarette Lighter</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Accessories">› Accessories</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Digital%20Pen">› Digital Pen</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Smartwatches">› Smartwatches</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Toys">› Toys</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Surveillance%20Camera">› Surveillance Camera</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Cigarette%20Lighter">› Cigarette Lighter</a></li>
       </ul>
     </article>
 
@@ -113,9 +127,9 @@ $subsStmt = $pdo->prepare("SELECT name FROM categories WHERE parent_id = ? ORDER
       </div>
       <h3>SIM Cards</h3>
       <ul class="links">
-        <li><a href="products.html?cat=Prepaid%20SIM">› Prepaid</a></li>
-        <li><a href="products.html?cat=Data%20SIM">› Data SIM</a></li>
-        <li><a href="products.html?cat=eSIM">› eSIM</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Prepaid%20SIM">› Prepaid</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Data%20SIM">› Data SIM</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=eSIM">› eSIM</a></li>
       </ul>
     </article>
 
@@ -126,12 +140,12 @@ $subsStmt = $pdo->prepare("SELECT name FROM categories WHERE parent_id = ? ORDER
       </div>
       <h3>Accessories</h3>
       <ul class="links">
-        <li><a href="products.html?cat=Cases">› Cases</a></li>
-        <li><a href="products.html?cat=OTG%20Adapter">› OTG Adapter</a></li>
-        <li><a href="products.html?cat=Ringlight">› Ringlight</a></li>
-        <li><a href="products.html?cat=Supports">› Supports</a></li>
-        <li><a href="products.html?cat=Glasses">› Glasses</a></li>
-        <li><a href="products.html?cat=Car%20Accessories" class="view-more">› View More</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Cases">› Cases</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=OTG%20Adapter">› OTG Adapter</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Ringlight">› Ringlight</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Supports">› Supports</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Glasses">› Glasses</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Car%20Accessories" class="view-more">› View More</a></li>
       </ul>
     </article>
 
@@ -142,12 +156,12 @@ $subsStmt = $pdo->prepare("SELECT name FROM categories WHERE parent_id = ? ORDER
       </div>
       <h3>Components</h3>
       <ul class="links">
-        <li><a href="products.html?cat=Lens">› Lens</a></li>
-        <li><a href="products.html?cat=Camera%20Lens">› Camera Lens</a></li>
-        <li><a href="products.html?cat=LCD%20Connector">› LCD Connector</a></li>
-        <li><a href="products.html?cat=Touch+Display">› Touch+Display</a></li>
-        <li><a href="products.html?cat=Batteries">› Batteries</a></li>
-        <li><a href="products.html?cat=More%20Components" class="view-more">› View More</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Lens">› Lens</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Camera%20Lens">› Camera Lens</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=LCD%20Connector">› LCD Connector</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Touch+Display">› Touch+Display</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Batteries">› Batteries</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=More%20Components" class="view-more">› View More</a></li>
       </ul>
     </article>
 
@@ -158,12 +172,12 @@ $subsStmt = $pdo->prepare("SELECT name FROM categories WHERE parent_id = ? ORDER
       </div>
       <h3>Tools</h3>
       <ul class="links">
-        <li><a href="products.html?cat=Cleaning%20Tools">› Cleaning Tools</a></li>
-        <li><a href="products.html?cat=Equipments">› Equipments</a></li>
-        <li><a href="products.html?cat=Glues">› Glues</a></li>
-        <li><a href="products.html?cat=Microscopes%20and%20Magnifiers">› Microscopes and Magnifiers</a></li>
-        <li><a href="products.html?cat=Solder%20Wires">› Solder Wires</a></li>
-        <li><a href="products.html?cat=More%20Tools" class="view-more">› View More</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Cleaning%20Tools">› Cleaning Tools</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Equipments">› Equipments</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Glues">› Glues</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Microscopes%20and%20Magnifiers">› Microscopes and Magnifiers</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Solder%20Wires">› Solder Wires</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=More%20Tools" class="view-more">› View More</a></li>
       </ul>
     </article>
 
@@ -174,12 +188,12 @@ $subsStmt = $pdo->prepare("SELECT name FROM categories WHERE parent_id = ? ORDER
       </div>
       <h3>Computing</h3>
       <ul class="links">
-        <li><a href="products.html?cat=Adapters">› Adapters</a></li>
-        <li><a href="products.html?cat=Bag%20for%20Laptop">› Bag for Laptop</a></li>
-        <li><a href="products.html?cat=Display%20For%20Laptop">› Display For Laptop</a></li>
-        <li><a href="products.html?cat=Keyboard">› Keyboard</a></li>
-        <li><a href="products.html?cat=Mouse">› Mouse</a></li>
-        <li><a href="products.html?cat=Computer%20Speakers" class="view-more">› View More</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Adapters">› Adapters</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Bag%20for%20Laptop">› Bag for Laptop</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Display%20For%20Laptop">› Display For Laptop</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Keyboard">› Keyboard</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Mouse">› Mouse</a></li>
+        <li><a href="<?=$BASE_URL?>products.php?cat=Computer%20Speakers" class="view-more">› View More</a></li>
       </ul>
     </article>
   </div>

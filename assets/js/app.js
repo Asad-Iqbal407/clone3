@@ -42,11 +42,105 @@ document.addEventListener('DOMContentLoaded', () => {
           <h4>${product.name}</h4>
           ${originalPriceHtml}
           <p class="price">${product.price}</p>
-          <button class="btn">Add to Cart</button>
+          <button class="btn add-to-cart-btn" data-name="${product.name}" data-price="${product.price.replace('€', '')}" data-image="${product.image}">Add to Cart</button>
         </div>
       `;
     });
     html += '</div>';
     container.innerHTML = html;
+
+    // Add event listeners for add to cart buttons
+    container.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const name = this.getAttribute('data-name');
+        const price = this.getAttribute('data-price');
+        const image = this.getAttribute('data-image');
+
+        addToCart(name, price, image);
+      });
+    });
+  };
+
+  // Function to add item to cart
+  window.addToCart = function(productName, productPrice, productImage) {
+    const formData = new FormData();
+    formData.append('product_name', productName);
+    formData.append('product_price', productPrice);
+    formData.append('product_image', productImage);
+
+    fetch('add_to_cart.php', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        // Update cart count in header
+        const cartBadge = document.getElementById('cartCount');
+        if (cartBadge) {
+          cartBadge.textContent = data.cart_count;
+        }
+        alert('Product added to cart!');
+      } else {
+        alert('Error: ' + data.message);
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      alert('Error adding product to cart');
+    });
+  };
+
+  // Function to update cart item quantity
+  window.updateQuantity = function(itemId, newQty) {
+    const formData = new FormData();
+    formData.append('action', 'update_quantity');
+    formData.append('item_id', itemId);
+    formData.append('quantity', newQty);
+
+    fetch('update_cart.php', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        // Reload page to show updated cart
+        window.location.reload();
+      } else {
+        alert('Error: ' + data.message);
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      alert('Error updating cart');
+    });
+  };
+
+  // Function to remove cart item
+  window.removeItem = function(itemId) {
+    if (!confirm('Remove this item from cart?')) return;
+
+    const formData = new FormData();
+    formData.append('action', 'remove_item');
+    formData.append('item_id', itemId);
+
+    fetch('update_cart.php', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        // Reload page to show updated cart
+        window.location.reload();
+      } else {
+        alert('Error: ' + data.message);
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      alert('Error removing item');
+    });
   };
 });

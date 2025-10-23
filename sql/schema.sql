@@ -98,6 +98,28 @@ INSERT INTO categories (name, parent_id) VALUES
 ('Adapters', 8), ('Bag for Laptop', 8), ('Display For Laptop', 8), ('Headphone', 8), ('Keyboard', 8),
 ('Mouse', 8), ('Mouse Pads', 8), ('Tablets', 8), ('Router', 8), ('Computer Speakers', 8);
 
+-- Shopping cart sessions
+CREATE TABLE IF NOT EXISTS cart_sessions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  session_id VARCHAR(255) NOT NULL UNIQUE,
+  user_id INT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_cart_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- Cart items
+CREATE TABLE IF NOT EXISTS cart_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  cart_session_id INT NOT NULL,
+  product_name VARCHAR(255) NOT NULL,
+  product_price DECIMAL(10,2) NOT NULL,
+  product_image VARCHAR(500),
+  quantity INT NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_cart_item_session FOREIGN KEY (cart_session_id) REFERENCES cart_sessions(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
 -- A couple demo products (optional)
 INSERT INTO products (category_id, name, description, price, image) VALUES
 (1, 'Sample Smartphone', 'Demo smartphone item', 599.00, 'assets/img/phone.png'),
